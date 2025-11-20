@@ -1,16 +1,89 @@
-# React + Vite
+# Cyber Security Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight React + Vite web dashboard that bundles a small suite of local cyber security utilities for developers and security enthusiasts. Built with Vite and React, this project provides tools such as a Hash Checker, IP Lookup, Password Tool, System Monitor, and Threat Feed — all organized into a responsive UI with a theme toggle and sidebar navigation.
 
-Currently, two official plugins are available:
+**Quick summary:**
+- **Tech:** React, Vite, JavaScript
+- **Purpose:** Local utilities for quick security checks and monitoring during development or demonstrations
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Features:**
+- **Dashboard:** Overview and quick access to available tools.
+- **Hash Checker:** Compute and verify common hashes.
+- **IP Lookup:** Query geolocation and ASN data for IP addresses.
+- **Password Tool:** Evaluate password strength and generate strong passwords.
+- **System Monitor:** Basic system stats view (UI-level monitoring components).
+- **Threat Feed:** Display curated or sample threat intelligence items.
+- **Theme Toggle & Layout:** Light/dark modes and responsive sidebar navigation.
 
-## React Compiler
+**Table of Contents**
+- **Overview**
+- **Getting Started**
+- **Usage**
+- **Project Structure**
+- **Contributing**
+- **License & Credits**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Overview**
 
-## Expanding the ESLint configuration
+This repository is a single-page application scaffolded with Vite and React. The focus is on modular UI components and small utility modules in `src/utils` to support each tool page. It is intended as a local utility dashboard — not a production threat intelligence platform.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Getting Started**
+
+Prerequisites:
+- Node.js (recommended >= 16)
+- npm (or `pnpm`/`yarn` if you prefer)
+
+Install dependencies and run the dev server:
+
+```
+npm install
+npm run dev
+```
+
+Open the app in your browser (Vite usually serves at `http://localhost:5173`).
+
+Build for production:
+
+```
+npm run build
+npm run preview
+```
+
+**Usage**
+
+- Navigate the sidebar to open each tool page.
+- Use the Theme Toggle in the navbar to switch themes.
+- Utility modules are implemented in `src/utils` and are synchronous/local by design — they do not call external APIs unless explicitly wired to do so.
+
+**Project Structure**
+
+- `index.html` — App entry HTML used by Vite.
+- `src/main.jsx` — React entry point.
+- `src/App.jsx` — Top-level app component and routing.
+- `src/pages/` — Each tool page (e.g., `Dashboard.jsx`, `HashChecker.jsx`, `IpLookupTool.jsx`, `PasswordTool.jsx`, `SystemMonitor.jsx`, `ThreatFeed.jsx`).
+- `src/components/` — Reusable UI components (Navbar, Sidebar, ToolCard, ThemeToggle, etc.).
+- `src/layouts/` — App layout components like `Mainlayout.jsx`.
+- `src/utils/` — Utility modules (e.g., `hashChecker.js`, `iplookup.js`, `password.js`).
+- `public/` — Static assets served by Vite.
+
+**Notes on Extensibility & Safety**
+
+- This project is primarily a local demo and learning tool. If you add features that perform network calls or expose system information, be mindful of privacy and security implications before deploying publicly.
+- Sanitize and validate any user input added to the tools to avoid vulnerabilities.
+
+**Contributing**
+
+Contributions are welcome. Suggested workflow:
+
+1. Fork the repo and create a feature branch.
+2. Make changes and add tests where applicable.
+3. Open a pull request with a clear description of your change.
+
+Please open issues for bugs or feature requests.
+
+**License & Credits**
+
+This repository does not include a license file by default. If you want to publish or share this project publicly, add a license (for example, `MIT`) in a `LICENSE` file.
+
+Credits: Created with Vite and React. UI components and utilities are authored in this repository.
+
